@@ -1,0 +1,44 @@
+component,component #,"pin, rail, receptacle",connection,connection #,purpose
+laptop,0,USB,USB cable,0,"power, flash, monitor"
+DevKitC-1,1,UART,USB cable,0,"power, flash, monitor"
+DevKitC-1,1,G (lower left),brown wire,1,ground the rail (left side)
+DevKitC-1,1,5V (lower left),gray wire,2,power the 5V rail (left side)
+DevKitC-1,1,G (lower right),gray wire,3,ground the rail (right side)
+DevKitC-1,1,3V3 (upper left),gray wire,4,power the 3.3V rail (right side)
+DevKitC-1,1,GPIO10,red wire,5,SPI chip select
+DevKitC-1,1,GPIO11,red wire,6,"SPI master out, slave in"
+DevKitC-1,1,GPIO12,red wire,7,SPI clock
+DevKitC-1,1,GPIO13,red wire,8,"SPI master in, slave out"
+DevKitC-1,1,GPIO16,gray wire,9,I2S digital input
+DevKitC-1,1,GPIO17,orange wire,10,I2S bit clock
+DevKitC-1,1,GPIO18,orange wire,11,I2S left/right clock
+GND rail (left side),2,rail,brown wire,1,ground the rail (left side)
+GND rail (left side),2,rail,brown wire,14,ground the audio amp breakout
+GND rail (right side),3,rail,gray wire,3,ground the rail (right side)
+GND rail (right side),3,rail,gray wire,12,ground the SD card breakout
+5V rail (left side),4,rail,gray wire,2,power the 5V rail (left side)
+5V rail (left side),4,rail,gray wire,15,power the audio amp breakout
+5V rail (left side),4,rail,gray wire,16,set the SD pin high
+3V3 rail (right side),5,rail,gray wire,4,power the 3.3V rail (right side)
+3V3 rail (right side),5,rail,brown wire,13,power the SD card breakout
+SD card breakout,6,CS,red wire,5,SPI chip select
+SD card breakout,6,MOSI,red wire,6,"SPI master out, slave in"
+SD card breakout,6,CLK,red wire,7,SPI clock
+SD card breakout,6,MISO,red wire,8,"SPI master in, slave out"
+SD card breakout,6,GND,gray wire,12,ground the SD card breakout
+SD card breakout,6,3V3,brown wire,13,power the SD card breakout
+audio amp breakout,7,DIN,gray wire,9,I2S digital input
+audio amp breakout,7,BCLK,orange wire,10,I2S bit clock
+audio amp breakout,7,LRC,orange wire,11,I2S left/right clock
+audio amp breakout,7,GND,brown wire,14,ground the audio amp breakout
+audio amp breakout,7,VIN,gray wire,15,power the audio amp breakout
+audio amp breakout,7,SD,gray wire,16,shutdown/enable audio amp breakout
+audio amp breakout,7,SPKR (+),red wire,17,drive the speaker
+audio amp breakout,7,SPKR (-),black wire,18,drive the speaker
+audio amp breakout,7,GND,breadboard hole,19,buffer power to audio amp breakout
+audio amp breakout,7,VIN,breadboard hole,20,buffer power to audio amp breakout
+audio amp breakout,7,GAIN,,,
+speaker,8,(+),red wire,17,drive the speaker
+speaker,8,(-),black wire,18,drive the speaker
+1000 uF capacitor,9,white minus,breadboard hole,19,buffer power to audio amp breakout
+1000 uF capacitor,9,black,breadboard hole,20,buffer power to audio amp breakout

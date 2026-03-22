@@ -1,0 +1,46 @@
+curl.exe -H "Expect:" "http://192.168.4.1/api/status"
+
+curl.exe -H "Expect:" "http://192.168.4.1/api/ls"
+
+curl.exe -H "Expect:" "http://192.168.4.1/api/upload?name=CLIP01.PCM" --data-binary "@CLIP01.PCM"
+
+curl.exe -H "Expect:" -X POST "http://192.168.4.1/api/rm?name=CLIP01.PCM"
+
+curl.exe -H "Expect:" "http://192.168.4.1/api/info?name=CLIP01.PCM"
+
+curl.exe -H "Expect:" -X POST "http://192.168.4.1/api/play?name=CLIP01.PCM"
+
+curl.exe -H "Expect:" -X POST "http://192.168.4.1/api/time?epoch=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())"
+
+curl.exe -H "Expect:" -X POST "http://192.168.4.1/api/schedule?start=00:00&end=23:59&interval=10"
+
+curl.exe -H "Expect:" -X POST "http://192.168.4.1/api/volume?value=10"
+
+
+UPLOAD DIRECTORY OF PCM FILES
+
+Add-Type -AssemblyName System.Web
+$localDir = "C:\Espressif\frameworks\esp-idf-v5.5.2\examples\custom\sd_i2s_scheduler_v2\pcm"
+
+Get-ChildItem $localDir -Filter *.PCM | ForEach-Object {
+    $name = $_.Name
+    $enc  = [System.Web.HttpUtility]::UrlEncode($name)
+    Write-Host "Uploading $name"
+    curl.exe -s -H "Expect:" "http://192.168.4.1/api/upload?name=$enc" --data-binary "@$($_.FullName)" | Out-Null
+}
+
+
+DELETE ALL PCM FILES
+
+Add-Type -AssemblyName System.Web
+$files = (curl.exe -s -H "Expect:" "http://192.168.4.1/api/ls" | ConvertFrom-Json).files
+
+foreach ($entry in $files) {
+    $name = $entry.name
+    if ($name -like "*.PCM" -or $name -like "*.pcm") {
+        $enc = [System.Web.HttpUtility]::UrlEncode($name)
+        Write-Host "Deleting $name"
+        curl.exe -s -H "Expect:" -X POST "http://192.168.4.1/api/rm?name=$enc" | Out-Null
+    }
+}
+
